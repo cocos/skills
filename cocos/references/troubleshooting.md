@@ -1,8 +1,12 @@
 # 排查
 
-## `node -v` 低于 22.17.0，或找不到 `node`
+## `node -v` 不是 22.17.0 或更高的 22.x，或找不到 `node`
 
-安装 Node.js 22.17.0 或更高版本，重新打开终端，再运行 `node -v`。版本符合后再执行 `npm install @cocos/cocos-cli`。
+安装最新的 Node.js 22，重新打开终端，再运行 `node -v`。版本符合后再执行 `npm install @cocos/cocos-cli`。
+
+## 构建报 `was compiled against a different Node.js version`
+
+报错里还会有 `webgl.node` 和 `NODE_MODULE_VERSION 127`。CLI 带的原生模块按 Node.js 22 编译，用 Node.js 24 等其他大版本构建就会这样。换成 Node.js 22 后重新构建，不用重装 CLI。
 
 ## `cocos create` 已经结束，构建却失败，报 `startScene("")`
 
