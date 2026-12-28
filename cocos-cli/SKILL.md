@@ -45,7 +45,7 @@ node scripts/new-project.mjs game --type 3d
 
 `cocos create` 会写出 `package.json` 和 `settings/`。脚本会执行 `create`，把该类型的引擎默认场景复制到 `game/assets/scene.scene`，并写出 `game/tsconfig.json`。`create` 打印的 “Next steps: cocos create --project .” 之后，还要有场景才能构建。缺场景时，构建会报 `startScene("") validation failed`。
 
-2D 场景里有 `Canvas` 和 `Camera`。挂在 `Canvas` 下的组件，由它的相机画出来。做 2D 游戏时，接着看 `cocos-2d-game` skill。
+2D 场景里有 `Canvas` 和 `Camera`。挂在 `Canvas` 下的组件，由它的相机画出来。
 
 3D 场景里有 `Main Light` 和 `Main Camera`。挂脚本时指定场景里已有的节点，例如 `--node "Main Camera"`。
 
@@ -67,7 +67,7 @@ export class Game extends Component {}
 node scripts/attach-script.mjs game assets/scripts/Game.ts
 ```
 
-2D 工程的默认节点是 `Canvas`。3D 工程要加上 `--node "Main Camera"`，或场景里另一个已有节点名。第一次挂载会写出 `Game.ts.meta`。之后保留这个 `.meta` 文件，因为场景里存的是它的 uuid。用 `attach-script.mjs` 挂组件。做 2D 游戏时，一个在代码里创建子节点的根组件就够了，见 `cocos-2d-game` skill。
+2D 工程的默认节点是 `Canvas`。3D 工程要加上 `--node "Main Camera"`，或场景里另一个已有节点名。第一次挂载会写出 `Game.ts.meta`。之后保留这个 `.meta` 文件，因为场景里存的是它的 uuid。用 `attach-script.mjs` 挂组件。
 
 ## 4. 先做类型检查，再构建
 
